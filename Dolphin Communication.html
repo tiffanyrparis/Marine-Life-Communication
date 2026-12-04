@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dolphin Communication</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #16445e;
+    background: linear-gradient(to bottom, #70d4ee, #168fc1, #07517f);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Sunlight coming through the water */
+.sunlight {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 450px;
+    background: radial-gradient(
+        ellipse at top,
+        rgba(255,255,255,0.35),
+        transparent 70%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Floating bubbles */
+.bubble {
+    position: fixed;
+    bottom: -100px;
+    width: 25px;
+    height: 25px;
+    border: 2px solid rgba(255,255,255,0.6);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    animation: floatBubble 12s infinite ease-in;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bubble:nth-of-type(2) {
+    left: 10%;
+    animation-duration: 13s;
+    width: 18px;
+    height: 18px;
+}
+
+.bubble:nth-of-type(3) {
+    left: 25%;
+    animation-duration: 17s;
+    animation-delay: 2s;
+}
+
+.bubble:nth-of-type(4) {
+    left: 45%;
+    animation-duration: 14s;
+    animation-delay: 4s;
+    width: 15px;
+    height: 15px;
+}
+
+.bubble:nth-of-type(5) {
+    left: 65%;
+    animation-duration: 18s;
+    animation-delay: 1s;
+}
+
+.bubble:nth-of-type(6) {
+    left: 85%;
+    animation-duration: 15s;
+    animation-delay: 3s;
+    width: 20px;
+    height: 20px;
+}
+
+@keyframes floatBubble {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+
+/* Main page content */
+.page-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1050px;
+    margin: auto;
+    padding: 25px 20px 50px;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    background: rgba(255,255,255,0.9);
+    color: #07517f;
+    padding: 11px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #d8f7ff;
+    transform: translateY(-3px);
+}
+
+/* Page heading */
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 2.7rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 3px 5px rgba(0,0,0,0.2);
+}
+
+header p {
+    font-size: 1.2rem;
+}
+
+/* Dolphin picture */
+.dolphin-picture {
+    display: block;
+    width: 230px;
+    max-width: 75%;
+    height: auto;
+    margin: 15px auto 25px;
+    animation: dolphinFloat 4s ease-in-out infinite;
+}
+
+@keyframes dolphinFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Information cards */
+.info-card {
+    background: rgba(255,255,255,0.95);
+    padding: 28px;
+    margin: 25px 0;
+    border-radius: 22px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.info-card h2 {
+    color: #087eaa;
+    margin-top: 0;
+    font-size: 1.7rem;
+}
+
+.info-card p {
+    font-size: 1.08rem;
+    line-height: 1.7;
+}
+
+/* Sound types */
+.sound-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.sound-box {
+    background: #e0f7ff;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.sound-box h3 {
+    color: #087eaa;
+    margin-top: 0;
+}
+
+.sound-box p {
+    font-size: 1rem;
+}
+
+/* Video section */
+.video-card {
+    text-align: center;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 20px auto 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.2);
+}
+
+.video-container video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Echolocation section */
+.echolocation {
+    background: #dff8ff;
+    border-left: 7px solid #36b9d9;
+}
+
+/* Fun fact */
+.fun-fact {
+    background: #c9f4ff;
+    border-radius: 22px;
+    padding: 28px;
+    text-align: center;
+    margin: 25px 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+.fun-fact h2 {
+    color: #087eaa;
+}
+
+.fun-fact p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+/* Back button */
+.back-button {
+    display: block;
+    width: fit-content;
+    margin: 35px auto 10px;
+    padding: 14px 25px;
+    background: white;
+    color: #07517f;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #d8f7ff;
+    transform: translateY(-3px);
+}
+
+footer {
+    text-align: center;
+    color: white;
+    padding: 20px;
+    font-weight: bold;
+}
+
+/* Smaller screens */
+@media (max-width: 650px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .sound-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-card {
+        padding: 20px;
+    }
+
+    nav a {
+        padding: 10px 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sunlight"></div>
+
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+
+<div class="page-content">
+
+    <!-- Navigation -->
+    <nav>
+        <a href="marine communication.html">Home</a>
+        <a href="whale communication.html">Whales</a>
+        <a href="dolphin communication.html">Dolphins</a>
+        <a href="fish communication.html">Fish</a>
+        <a href="listen communication.html">Dive In</a>
+    </nav>
+
+    <!-- Heading -->
+    <header>
+        <h1>🐬 Let's Learn About Dolphins!</h1>
+        <p>Discover how dolphins talk and listen underwater!</p>
+    </header>
+
+   
+    <!-- Introduction -->
+    <section class="info-card">
+        <h2>🌊 Meet the Dolphins!</h2>
+
+        <p>
+            Dolphins are smart ocean animals that live and swim
+            together in groups called pods. But how do they talk
+            to each other underwater?
+        </p>
+
+        <p>
+            Dolphins use different sounds, such as clicks and
+            whistles, to communicate. They also use sounds to
+            help them find food and explore the ocean!
+        </p>
+    </section>
+
+    <!-- Video -->
+    <section class="info-card video-card">
+        <h2>🔊 Listen to Dolphin Sounds!</h2>
+
+        <p>
+            Dolphins make all kinds of interesting sounds!
+            Click play and listen closely to the sounds in
+            this video.
+        </p>
+
+        <div class="video-container">
+            <video controls preload="metadata">
+                <source src="Dolphin Sounds.mp4" type="video/mp4">
+                Your browser does not support this video.
+            </video>
+        </div>
+    </section>
+
+    <!-- Sound types -->
+    <section class="info-card">
+        <h2>🎵 What Sounds Do Dolphins Make?</h2>
+
+        <p>
+            Dolphins make different sounds to share information
+            with other dolphins. Here are three sounds they use!
+        </p>
+
+        <div class="sound-grid">
+
+            <div class="sound-box">
+                <h3>🔔 Clicks</h3>
+                <p>
+                    Dolphins make quick clicking sounds.
+                    They use these sounds to help find things
+                    underwater.
+                </p>
+            </div>
+
+            <div class="sound-box">
+                <h3>🎶 Whistles</h3>
+                <p>
+                    Dolphins make high-pitched whistles.
+                    These sounds can help them communicate
+                    with other dolphins.
+                </p>
+            </div>
+
+            <div class="sound-box">
+                <h3>🐬 Squeaks</h3>
+                <p>
+                    Dolphins can also make squeaking and
+                    other short sounds when interacting
+                    with one another.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Echolocation -->
+    <section class="info-card echolocation">
+        <h2>🧭 How Do Dolphins Find Things?</h2>
+
+        <p>
+            Dolphins have a special ability called
+            <strong>echolocation</strong>.
+        </p>
+
+        <p>
+            They send out clicking sounds into the water.
+            When the sounds hit something, like a fish or
+            an object, some of the sound bounces back.
+        </p>
+
+        <p>
+            Dolphins listen to the returning sound to help
+            figure out where something is and what it might be.
+            It's almost like using sound as a pair of eyes!
+        </p>
+    </section>
+
+    <!-- Communication -->
+    <section class="info-card">
+        <h2>💙 How Do Dolphins Talk to Each Other?</h2>
+
+        <p>
+            Dolphins use whistles and other sounds to communicate
+            with members of their pod. Each dolphin can even
+            develop its own special whistle!
+        </p>
+
+        <p>
+            Scientists call this a <strong>signature whistle</strong>.
+            It works a little like a name because dolphins can
+            use it to identify themselves to other dolphins.
+        </p>
+    </section>
+
+    <!-- Fun fact -->
+    <section class="fun-fact">
+        <h2>🐳 Did You Know?</h2>
+
+        <p>
+            Doplhins sleep with one eye open so they can watch for danger!        </p>
+    </section>
+
+    <!-- Back home -->
+    <a href="Marine Communication.html" class="back-button">
+        ← Back to the Ocean Homepage
+    </a>
+
+</div>
+
+<footer>
+    Explore • Discover • Learn 🌊
+</footer>
+
+</body>
+</html>

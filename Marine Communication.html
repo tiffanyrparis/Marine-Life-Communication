@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Marine Life Communicates Underwater</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: #06466b;
+    background: linear-gradient(
+        to bottom,
+        #b8edff,
+        #55c5ed,
+        #168bbd,
+        #07547f
+    );
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* SUNLIGHT */
+
+.sunlight {
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 350px;
+    background: linear-gradient(to bottom, #ffffff55, transparent);
+    clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
+    pointer-events: none;
+}
+
+/* FLOATING BUBBLES */
+
+.bubble {
+    position: fixed;
+    bottom: -60px;
+    border: 2px solid #ffffffaa;
+    background: #ffffff30;
+    border-radius: 50%;
+    animation: float 12s infinite ease-in;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.b1 {
+    width: 35px;
+    height: 35px;
+    left: 8%;
+    animation-duration: 10s;
+}
+
+.b2 {
+    width: 20px;
+    height: 20px;
+    left: 25%;
+    animation-duration: 13s;
+    animation-delay: 2s;
+}
+
+.b3 {
+    width: 45px;
+    height: 45px;
+    left: 48%;
+    animation-duration: 15s;
+    animation-delay: 1s;
+}
+
+.b4 {
+    width: 25px;
+    height: 25px;
+    left: 70%;
+    animation-duration: 11s;
+    animation-delay: 3s;
+}
+
+.b5 {
+    width: 40px;
+    height: 40px;
+    left: 88%;
+    animation-duration: 14s;
+    animation-delay: 2s;
+}
+
+.b6 {
+    width: 15px;
+    height: 15px;
+    left: 60%;
+    animation-duration: 9s;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* SEAWEED */
+
+.seaweed {
+    position: absolute;
+    bottom: 0;
+    width: 125px;
+    height: 260px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.seaweed.left {
+    left: 0;
+}
+
+.seaweed.right {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.seaweed svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.seaweed path {
+    fill: none;
+    stroke: #278b70;
+    stroke-width: 12;
+    stroke-linecap: round;
+}
+
+.seaweed .thin {
+    stroke: #49b58b;
+    stroke-width: 8;
+}
+
+/* HEADER */
+
+header {
+    position: relative;
+    z-index: 1;
+    padding: 45px 15px 15px;
+}
+
+h1 {
+    font-size: 40px;
+    color: #06466b;
+    margin-bottom: 12px;
+    text-shadow: 1px 2px 3px #ffffff88;
+}
+
+.subtitle {
+    font-size: 20px;
+    margin-top: 0;
+    color: #07547f;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #06466b;
+    background: #e8fbff;
+    border: 2px solid white;
+    border-radius: 25px;
+    padding: 11px 23px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* ANIMAL PICTURES */
+
+.ocean-animals {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 950px;
+    margin: 35px auto 20px;
+    padding: 10px 20px;
+}
+
+.animal {
+    width: 230px;
+    height: 220px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 5px #06466b30);
+    animation: swim 3s ease-in-out infinite;
+}
+
+/* MAKE ONLY THE DOLPHIN SMALLER */
+
+.dolphin-image {
+    width: 190px;
+    height: 180px;
+    animation-delay: 0.8s;
+}
+
+.fish-image {
+    animation-delay: 1.6s;
+}
+
+@keyframes swim {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}
+
+/* FUN FACT */
+
+.fun-fact {
+    position: relative;
+    z-index: 1;
+    max-width: 570px;
+    margin: 35px auto 25px;
+    padding: 28px;
+    background: #e8fbff;
+    border: 4px solid white;
+    border-radius: 35px;
+    box-shadow: 0 6px 18px #06466b55;
+}
+
+.fun-fact h2 {
+    color: #0877ad;
+    font-size: 27px;
+    margin-top: 0;
+}
+
+.fun-fact p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* EXPLORE BUTTON */
+
+.explore-button {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin: 15px auto 75px;
+    padding: 17px 55px;
+    background: #06466b;
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    border: 3px solid white;
+    border-radius: 35px;
+    box-shadow: 0 5px 12px #043b5c66;
+    transition: 0.3s;
+}
+
+.explore-button:hover {
+    background: #0877ad;
+    transform: scale(1.06);
+}
+
+/* FOOTER */
+
+footer {
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+    color: white;
+    font-weight: bold;
+}
+
+/* MOBILE SCREEN */
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 30px;
+    }
+
+    .animal {
+        width: 145px;
+        height: 145px;
+    }
+
+    .dolphin-image {
+        width: 120px;
+        height: 115px;
+    }
+
+    .ocean-animals {
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .fun-fact {
+        margin: 30px 20px 25px;
+    }
+
+    .seaweed {
+        width: 65px;
+        height: 170px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sunlight"></div>
+
+<!-- FLOATING BUBBLES -->
+
+<div class="bubble b1"></div>
+<div class="bubble b2"></div>
+<div class="bubble b3"></div>
+<div class="bubble b4"></div>
+<div class="bubble b5"></div>
+<div class="bubble b6"></div>
+
+<!-- LEFT SEAWEED -->
+
+<div class="seaweed left">
+    <svg viewBox="0 0 125 260">
+        <path d="M15 260 Q5 200 35 150 Q55 105 30 45"/>
+        <path d="M45 260 Q65 200 55 155 Q45 110 80 65"/>
+        <path d="M85 260 Q65 210 95 165 Q120 125 105 85"/>
+        <path class="thin" d="M35 260 Q20 210 10 185"/>
+        <path class="thin" d="M55 260 Q90 210 85 180"/>
+    </svg>
+</div>
+
+<!-- RIGHT SEAWEED -->
+
+<div class="seaweed right">
+    <svg viewBox="0 0 125 260">
+        <path d="M15 260 Q5 200 35 150 Q55 105 30 45"/>
+        <path d="M45 260 Q65 200 55 155 Q45 110 80 65"/>
+        <path d="M85 260 Q65 210 95 165 Q120 125 105 85"/>
+        <path class="thin" d="M35 260 Q20 210 10 185"/>
+        <path class="thin" d="M55 260 Q90 210 85 180"/>
+    </svg>
+</div>
+
+<!-- HEADER -->
+
+<header>
+    <h1>How Marine Life Communicates Underwater</h1>
+
+    <p class="subtitle">
+        Discover the hidden language of the ocean.
+    </p>
+
+    <nav>
+        <a href="whale communication.html">Whales</a>
+        <a href="dolphin communication.html">Dolphins</a>
+        <a href="fish communication.html">Fish</a>
+        <a href="listen communication.html">Dive In</a>
+    </nav>
+</header>
+
+<!-- THREE ANIMAL PICTURES -->
+
+<div class="ocean-animals">
+
+    <img
+        src="whale.png"
+        alt="Cute blue cartoon whale"
+        class="animal"
+    >
+
+    <img
+        src="dolphin.png"
+        alt="Cute blue cartoon dolphin"
+        class="animal dolphin-image"
+    >
+
+    <img
+        src="fish.png"
+        alt="Cute blue cartoon fish"
+        class="animal fish-image"
+    >
+
+</div>
+
+<!-- DID YOU KNOW -->
+
+<section class="fun-fact">
+    <h2>⭐ Did You Know? ⭐</h2>
+
+    <p>
+        Dolphins can use special whistles called signature whistles
+        that help them recognize one another!
+    </p>
+</section>
+
+<!-- EXPLORE BUTTON -->
+
+<a href="whale communication.html" class="explore-button">
+    EXPLORE!
+</a>
+
+<!-- FOOTER -->
+
+<footer>
+    Explore • Discover • Learn
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,511 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Whales | How Marine Life Communicates Underwater</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Trebuchet MS", Arial, sans-serif;
+            color: white;
+            background: linear-gradient(to bottom, #42c5e8, #087ca8, #003b68);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Sunlight effect */
+        .sunlight {
+            position: fixed;
+            top: 0;
+            left: 20%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(255,255,255,0.18),
+                transparent 70%
+            );
+            clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating bubbles */
+        .bubble {
+            position: fixed;
+            bottom: -50px;
+            width: 18px;
+            height: 18px;
+            background: rgba(255,255,255,0.35);
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+            animation: rise 12s infinite ease-in;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bubble:nth-child(2) {
+            left: 15%;
+            animation-duration: 14s;
+            width: 13px;
+            height: 13px;
+        }
+
+        .bubble:nth-child(3) {
+            left: 35%;
+            animation-duration: 11s;
+            width: 22px;
+            height: 22px;
+        }
+
+        .bubble:nth-child(4) {
+            left: 60%;
+            animation-duration: 16s;
+            width: 15px;
+            height: 15px;
+        }
+
+        .bubble:nth-child(5) {
+            left: 80%;
+            animation-duration: 13s;
+            width: 20px;
+            height: 20px;
+        }
+
+        .bubble:nth-child(6) {
+            left: 93%;
+            animation-duration: 10s;
+            width: 12px;
+            height: 12px;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 35px 20px 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            text-shadow: 2px 3px 5px #075477;
+        }
+
+        header p {
+            font-size: 18px;
+            margin-top: 0;
+        }
+
+        /* Navigation */
+        nav {
+            text-align: center;
+            padding: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        nav a {
+            display: inline-block;
+            color: #075477;
+            background: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            margin: 5px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #b8f2ff;
+            transform: translateY(-3px);
+        }
+
+        /* Whale picture */
+        .whale-picture {
+            text-align: center;
+            padding: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .whale-picture img {
+            width: 250px;
+            max-width: 75%;
+            height: 220px;
+            object-fit: contain;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* Introduction */
+        .intro {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 25px;
+            padding: 0 20px;
+            line-height: 1.7;
+            font-size: 17px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Information cards */
+        .content {
+            max-width: 1000px;
+            margin: auto;
+            padding: 10px 20px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.95);
+            color: #075477;
+            padding: 25px;
+            margin: 22px 0;
+            border-radius: 20px;
+            box-shadow: 0 5px 12px rgba(0,35,65,0.2);
+        }
+
+        .info-card h2 {
+            color: #087ca8;
+            margin-top: 0;
+            font-size: 25px;
+        }
+
+        .info-card p {
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* Whale video */
+        .video-card {
+            text-align: center;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 850px;
+            margin: 20px auto 0;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-container video {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* Sound boxes */
+        .sound-types {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .sound-box {
+            background: #d9f7ff;
+            border-radius: 15px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .sound-box h3 {
+            color: #087ca8;
+            margin-top: 5px;
+        }
+
+        .sound-box p {
+            font-size: 15px;
+        }
+
+        .sound-icon {
+            font-size: 35px;
+        }
+
+        /* Fun fact */
+        .fun-fact {
+            background: #b8f2ff;
+            color: #075477;
+            text-align: center;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 20px;
+            border: 3px dashed white;
+        }
+
+        .fun-fact h2 {
+            margin-top: 0;
+        }
+
+        .fun-fact p {
+            line-height: 1.6;
+        }
+
+        /* Back home button */
+        .back-home {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .back-home a {
+            display: inline-block;
+            color: #075477;
+            background: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-home a:hover {
+            background: #b8f2ff;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Mobile layout */
+        @media (max-width: 650px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            .sound-types {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                padding: 9px 14px;
+                font-size: 14px;
+            }
+
+            .info-card {
+                padding: 20px;
+            }
+
+            .whale-picture img {
+                width: 190px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Ocean decorations -->
+    <div class="sunlight"></div>
+
+    <div class="bubble" style="left: 5%;"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
+    <!-- Page heading -->
+    <header>
+        <h1>🐋 Let's Learn About Whales!</h1>
+        <p>Come discover how whales talk underwater!</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="marine communication.html">Home</a>
+        <a href="whale communication.html">Whales</a>
+        <a href="dolphin communication.html">Dolphins</a>
+        <a href="fish communication.html">Fish</a>
+        <a href="listen communication.html">Dive In</a>
+    </nav>
+
+    
+    <!-- Introduction -->
+    <div class="intro">
+        <p>
+            Did you know that whales have their own way of talking?
+            They cannot talk like people, but they make all kinds of
+            sounds underwater! Let's dive in and learn more about
+            these amazing ocean animals!
+        </p>
+    </div>
+
+    <!-- Main information -->
+    <main class="content">
+
+        <!-- Whale swimming video -->
+        <section class="info-card video-card">
+            <h2>🐋 Watch Humpback Whales Swimming!</h2>
+
+            <p>
+                Look at these amazing whales swimming through the ocean!
+                Watch how they move through the water.
+            </p>
+
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="Humpback Whales Swimming in Tonga - Scuba Diving Magazine (1080p).mp4" type="video/mp4">
+                    Your browser does not support this video.
+                </video>
+            </div>
+        </section>
+
+        <!-- Section 1 -->
+        <section class="info-card">
+            <h2>🐋 How Do Whales Talk?</h2>
+
+            <p>
+                Whales cannot talk with words like we do, but they
+                use sounds to talk to each other! They make noises
+                to find other whales, stay together, and get each
+                other's attention.
+            </p>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="info-card">
+            <h2>🎵 Whales That Sing!</h2>
+
+            <p>
+                Some whales, like humpback whales, are famous for
+                singing! Their songs have lots of different sounds
+                put together, almost like music.
+            </p>
+
+            <p>
+                These songs can last for many minutes. Scientists
+                are still learning why whales sing and what their
+                songs mean!
+            </p>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="info-card">
+            <h2>🔊 What Sounds Do Whales Make?</h2>
+
+            <p>
+                Whales make different sounds to communicate.
+                Here are three sounds you might find interesting!
+            </p>
+
+            <div class="sound-types">
+
+                <div class="sound-box">
+                    <div class="sound-icon">🎶</div>
+                    <h3>Songs</h3>
+                    <p>
+                        Long sounds that can almost sound like
+                        music!
+                    </p>
+                </div>
+
+                <div class="sound-box">
+                    <div class="sound-icon">📣</div>
+                    <h3>Calls</h3>
+                    <p>
+                        Sounds whales use to get another whale's
+                        attention.
+                    </p>
+                </div>
+
+                <div class="sound-box">
+                    <div class="sound-icon">🔊</div>
+                    <h3>Clicks</h3>
+                    <p>
+                        Quick popping sounds made by some whales,
+                        like sperm whales.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="info-card">
+            <h2>🌊 How Far Can a Whale's Voice Travel?</h2>
+
+            <p>
+                Whale sounds can travel a very long way underwater!
+                Some sounds can travel for many miles through the
+                ocean. This helps whales hear and find each other
+                even when they are far apart.
+            </p>
+
+            <p>
+                Isn't it amazing that a whale can make a sound
+                that another whale might hear from far away?
+            </p>
+        </section>
+
+        <!-- Fun fact -->
+        <section class="fun-fact">
+            <h2>🐳 Did You Know?</h2>
+
+            <p>
+                Whales make sounds underwater, but they can also use body movements! They may slap their fins or tails against the water to make loud splashes that other whales can hear.
+            </p>
+        </section>
+
+        <!-- Back to homepage -->
+        <div class="back-home">
+            <a href="Marine Communication.html">← Back to the Ocean Homepage</a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Explore • Discover • Learn 🌊</p>
+    </footer>
+
+</body>
+</html>

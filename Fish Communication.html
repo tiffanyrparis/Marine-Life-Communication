@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fish Communication</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #16445b;
+    background: linear-gradient(to bottom, #55c8ed, #087eae, #03466e);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 30px 15px 15px;
+    color: white;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 19px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+}
+
+nav a, .home-button {
+    background: white;
+    color: #087eae;
+    text-decoration: none;
+    padding: 11px 19px;
+    border-radius: 25px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+nav a:hover, .home-button:hover {
+    background: #d5f5ff;
+    transform: translateY(-2px);
+}
+
+.fish-picture {
+    display: block;
+    width: 90%;
+    max-width: 600px;
+    margin: 20px auto 30px;
+    border: 7px solid white;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.25);
+}
+
+.container {
+    width: 90%;
+    max-width: 950px;
+    margin: auto;
+}
+
+.info-card {
+    background: white;
+    border-radius: 22px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.info-card h2 {
+    color: #087eae;
+    margin-top: 0;
+}
+
+.info-card p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.sound-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.sound-box {
+    background: #e5f8ff;
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.sound-box h3 {
+    color: #087eae;
+    margin-top: 0;
+}
+
+.fun-fact {
+    background: #c9f3ff;
+    border-radius: 22px;
+    padding: 25px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.fun-fact h2 {
+    color: #087eae;
+}
+
+.fun-fact p {
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.back-home {
+    text-align: center;
+    margin: 35px 0;
+}
+
+footer {
+    text-align: center;
+    color: white;
+    padding: 20px;
+    font-size: 15px;
+}
+
+.bubble {
+    position: fixed;
+    bottom: -40px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    animation: rise 12s infinite ease-in;
+    pointer-events: none;
+}
+
+.bubble:nth-child(1) {
+    left: 10%;
+    width: 18px;
+    height: 18px;
+    animation-delay: 0s;
+}
+
+.bubble:nth-child(2) {
+    left: 30%;
+    width: 12px;
+    height: 12px;
+    animation-delay: 3s;
+}
+
+.bubble:nth-child(3) {
+    left: 70%;
+    width: 22px;
+    height: 22px;
+    animation-delay: 5s;
+}
+
+.bubble:nth-child(4) {
+    left: 88%;
+    width: 14px;
+    height: 14px;
+    animation-delay: 2s;
+}
+
+@keyframes rise {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 29px;
+    }
+
+    .info-card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+
+<header>
+    <h1>🐠 Let's Learn About Fish!</h1>
+    <p>Discover how fish communicate underwater!</p>
+</header>
+
+<nav>
+    <a href="marine communication.html">Home</a>
+    <a href="whale communication.html">Whales</a>
+    <a href="dolphin communication.html">Dolphins</a>
+    <a href="fish communication.html">Fish</a>
+    <a href="listen communication.html">Dive In</a>
+</nav>
+
+<main class="container">
+
+    <img
+        src="Fish image.png"
+        alt="A clownfish and a blue tang swimming near a sea anemone"
+        class="fish-picture"
+    >
+
+    <section class="info-card">
+        <h2>🐟 How Do Fish Communicate?</h2>
+        <p>
+            Did you know fish can communicate too?
+            They do not use words like people.
+            Instead, fish use their bodies, colors,
+            and even sounds to send messages to other fish!
+        </p>
+    </section>
+
+    <section class="info-card">
+        <h2>🌊 Three Ways Fish Communicate</h2>
+
+        <div class="sound-grid">
+
+            <div class="sound-box">
+                <h3>🐠 Body Movements</h3>
+                <p>
+                    Fish move their fins, tails, and bodies
+                    to send messages. Some swim in special
+                    ways to show other fish what they mean.
+                </p>
+            </div>
+
+            <div class="sound-box">
+                <h3>🎨 Colors</h3>
+                <p>
+                    Some fish change their colors to send
+                    messages. Bright colors can help fish
+                    show other fish how they feel.
+                </p>
+            </div>
+
+            <div class="sound-box">
+                <h3>🔊 Sounds</h3>
+                <p>
+                    Some fish make noises like clicks,
+                    grunts, and pops. These sounds can
+                    help them communicate underwater.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="info-card">
+        <h2>🐡 Can Fish Really Make Sounds?</h2>
+        <p>
+            Yes! Even though fish do not have voices
+            like people, some fish can make sounds.
+            They may grunt, click, or make popping
+            noises to communicate with other fish.
+        </p>
+    </section>
+
+    <section class="fun-fact">
+        <h2>🐠 Random Fish Fact!</h2>
+        <p>
+            Some fish can change their colors to
+            blend in with their surroundings!
+        </p>
+    </section>
+
+    <div class="back-home">
+        <a href="marine communication.html" class="home-button">
+            ← Back to the Ocean Homepage
+        </a>
+    </div>
+
+</main>
+
+<footer>
+    Explore • Discover • Learn 🌊
+</footer>
+
+</body>
+</html>

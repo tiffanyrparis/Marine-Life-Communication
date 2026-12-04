@@ -1,0 +1,638 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Listen to the Ocean!</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #16445b;
+    background: linear-gradient(to bottom, #55c8ed, #087eae, #03466e);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 35px 15px 20px;
+    color: white;
+}
+
+header h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 19px;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+}
+
+nav a, .home-button {
+    background: white;
+    color: #087eae;
+    text-decoration: none;
+    padding: 11px 19px;
+    border-radius: 25px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+nav a:hover, .home-button:hover {
+    background: #d5f5ff;
+    transform: translateY(-2px);
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 950px;
+    margin: auto;
+}
+
+/* INFORMATION CARDS */
+
+.info-card {
+    background: white;
+    border-radius: 22px;
+    padding: 28px;
+    margin: 25px 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.info-card h2 {
+    color: #087eae;
+    margin-top: 0;
+    font-size: 27px;
+}
+
+.info-card p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* WHALE VIDEO */
+
+.video-container {
+    width: 100%;
+    max-width: 750px;
+    margin: 20px auto 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.2);
+}
+
+.video-container video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* QUIZ */
+
+.quiz-card {
+    text-align: center;
+}
+
+.quiz-intro {
+    margin-bottom: 25px;
+}
+
+.quiz-question {
+    background: #e5f8ff;
+    padding: 20px;
+    border-radius: 16px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.quiz-question h3 {
+    color: #087eae;
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.quiz-question label {
+    display: block;
+    padding: 10px 5px;
+    font-size: 17px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.quiz-question label:hover {
+    background: #d2f1fc;
+}
+
+.quiz-question input {
+    margin-right: 9px;
+    accent-color: #087eae;
+    cursor: pointer;
+}
+
+/* QUIZ BUTTON */
+
+.quiz-button {
+    background: #087eae;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.quiz-button:hover {
+    background: #03466e;
+    transform: translateY(-2px);
+}
+
+/* QUIZ RESULTS */
+
+#quizResult {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 15px;
+    background: #d5f5ff;
+    color: #087eae;
+    font-size: 19px;
+    font-weight: bold;
+    display: none;
+}
+
+#quizResult h2 {
+    margin-top: 0;
+}
+
+/* FUN FACT */
+
+.fun-fact {
+    background: #c9f3ff;
+    border-radius: 22px;
+    padding: 25px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.fun-fact h2 {
+    color: #087eae;
+}
+
+.fun-fact p {
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+/* HOME BUTTON */
+
+.back-home {
+    text-align: center;
+    margin: 35px 0;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: white;
+    padding: 20px;
+    font-size: 15px;
+}
+
+/* FLOATING BUBBLES */
+
+.bubble {
+    position: fixed;
+    bottom: -40px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    animation: rise 12s infinite ease-in;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.bubble:nth-child(1) {
+    left: 10%;
+    width: 18px;
+    height: 18px;
+    animation-delay: 0s;
+}
+
+.bubble:nth-child(2) {
+    left: 30%;
+    width: 12px;
+    height: 12px;
+    animation-delay: 3s;
+}
+
+.bubble:nth-child(3) {
+    left: 70%;
+    width: 22px;
+    height: 22px;
+    animation-delay: 5s;
+}
+
+.bubble:nth-child(4) {
+    left: 88%;
+    width: 14px;
+    height: 14px;
+    animation-delay: 2s;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    .info-card {
+        padding: 20px;
+    }
+
+    .quiz-question h3 {
+        font-size: 17px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING BUBBLES -->
+
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+
+<!-- HEADER -->
+
+<header>
+    <h1>🔊 Listen to the Ocean!</h1>
+
+    <p>
+        The ocean is full of amazing sounds!
+        Let's listen and test what you've learned!
+    </p>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="marine communication.html">Home</a>
+    <a href="whale communication.html">Whales</a>
+    <a href="dolphin communication.html">Dolphins</a>
+    <a href="fish communication.html">Fish</a>
+    <a href="listen communication.html">Dive In</a>
+</nav>
+
+<main class="container">
+
+    <!-- INTRODUCTION -->
+
+    <section class="info-card">
+        <h2>🌊 Welcome to the Ocean Sound Station!</h2>
+
+        <p>
+            You've explored how whales, dolphins, and fish
+            communicate underwater. Now it's time to listen!
+
+            Click play and discover the amazing sounds
+            happening beneath the ocean waves.
+        </p>
+    </section>
+
+    <!-- WHALE SOUNDS -->
+
+    <section class="info-card">
+
+        <h2>🐋 Listen to Whale Sounds!</h2>
+
+        <p>
+            Whales make amazing sounds underwater!
+            Listen closely to hear their songs and calls.
+        </p>
+
+        <div class="video-container">
+            <video controls preload="metadata">
+                <source src="Humpback Sound.mp4" type="video/mp4">
+                Your browser does not support this video.
+            </video>
+        </div>
+
+    </section>
+
+<!-- FISH SOUNDS -->
+
+<section class="info-card">
+
+    <h2>🐠 Listen to Fish Sounds!</h2>
+
+    <p>
+        Did you know some fish make noises underwater?
+        Listen closely to hear the interesting sounds
+        fish can make!
+    </p>
+
+    <div class="video-container">
+        <video controls preload="metadata">
+            <source src="Fish Noises.mp4" type="video/mp4">
+            Your browser does not support this video.
+        </video>
+    </div>
+
+</section>
+
+    <!-- QUIZ -->
+
+    <section class="info-card quiz-card">
+
+        <h2>🧠 Test Your Ocean Knowledge!</h2>
+
+        <p class="quiz-intro">
+            You've explored the ocean and learned about
+            whales, dolphins, and fish.
+
+            Now it's time to see what you remember!
+            Choose the best answer for each question.
+        </p>
+
+        <form id="oceanQuiz">
+
+            <!-- QUESTION 1 -->
+
+            <div class="quiz-question">
+
+                <h3>1. How do humpback whales communicate?</h3>
+
+                <label>
+                    <input type="radio" name="q1" value="a">
+                    By singing songs
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="b">
+                    By changing colors
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="c">
+                    By waving their fins
+                </label>
+
+            </div>
+
+            <!-- QUESTION 2 -->
+
+            <div class="quiz-question">
+
+                <h3>2. What sounds do dolphins make?</h3>
+
+                <label>
+                    <input type="radio" name="q2" value="a">
+                    Roars and barks
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="b">
+                    Clicks and whistles
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="c">
+                    Songs and music
+                </label>
+
+            </div>
+
+            <!-- QUESTION 3 -->
+
+            <div class="quiz-question">
+
+                <h3>3. How can some fish communicate?</h3>
+
+                <label>
+                    <input type="radio" name="q3" value="a">
+                    By using colors, movements, and sounds
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="b">
+                    By flying above the water
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="c">
+                    By making words
+                </label>
+
+            
+            <!-- QUESTION 4 -->
+
+            <div class="quiz-question">
+
+                <h3>4. What is echolocation?</h3>
+
+                <label>
+                    <input type="radio" name="q4" value="a">
+                    Using clicks and echoes to find things
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="b">
+                    Changing colors to hide
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="c">
+                    Sleeping underwater
+                </label>
+
+            </div>
+
+            <!-- SUBMIT BUTTON -->
+
+            <button
+                type="button"
+                class="quiz-button"
+                onclick="checkQuiz()">
+
+                Check My Answers! 🌊
+
+            </button>
+
+        </form>
+
+        <!-- QUIZ SCORE -->
+
+        <div id="quizResult" aria-live="polite"></div>
+
+    </section>
+
+    <!-- CLOSING MESSAGE -->
+
+    <section class="fun-fact">
+
+        <h2>🐬 Great Job, Ocean Explorers!</h2>
+
+        <p>
+            Every ocean animal has its own way of communicating.
+            Keep listening, exploring, and discovering the
+            amazing world beneath the waves!
+        </p>
+
+    </section>
+
+    <!-- BACK HOME -->
+
+    <div class="back-home">
+
+        <a href="marine communication.html" class="home-button">
+            ← Back to the Ocean Homepage
+        </a>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    Explore • Discover • Learn 🌊
+</footer>
+
+<!-- QUIZ JAVASCRIPT -->
+
+<script>
+
+function checkQuiz() {
+
+    const answers = {
+        q1: "a",
+        q2: "b",
+        q3: "a",
+        q4: "a"
+    };
+
+    let score = 0;
+    const total = 4;
+
+    // Check whether every question was answered
+
+    for (let question in answers) {
+
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (!selected) {
+
+            alert("Please answer all four questions first! 🐠");
+
+            return;
+        }
+
+    }
+
+    // Calculate the score
+
+    for (let question in answers) {
+
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected.value === answers[question]) {
+
+            score++;
+
+        }
+
+    }
+
+    // Choose a message based on the score
+
+    let message = "";
+
+    if (score === 4) {
+
+        message = "Amazing! You're an Ocean Expert! 🐬";
+
+    } else if (score >= 3) {
+
+        message = "Great job! You know a lot about the ocean! 🌊";
+
+    } else {
+
+        message = "Good try! Keep exploring and learning! 🐠";
+
+    }
+
+    // Show the results
+
+    const result = document.getElementById("quizResult");
+
+    result.style.display = "block";
+
+    result.innerHTML =
+        "<h2>" + score + " out of " + total + " correct!</h2>" +
+        "<p>" + message + "</p>";
+
+    // Bring the results into view
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
